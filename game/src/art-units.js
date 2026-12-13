@@ -1,5 +1,4 @@
-// art-units.js — TERRACE GUARD: 6 hero + 12 foe, siluet besar beda total.
-// Ruang lokal: alas y=0, atas y=-1, menghadap +x; foe dicerminkan.
+// art-units.js — 6 hero + 12 foe; alas y=0, atas y=-1, +x; foe dicerminkan.
 
 const OUT = 'rgba(43,32,20,.38)';
 function E(c, x, y, rx, ry, f, rot = 0) {
@@ -46,8 +45,8 @@ function buffalo(c, t) {
   E(c, .38, -.52, .21, .2, '#6e5d4f'); // kepala
   E(c, .52, -.42, .13, .11, '#97826f'); // moncong
   N(c, .57, -.43, .028, .04, '#4a3a30');
-  Q(c, .3, -.68, .06, -.92, -.08, -.78, '#e9dfc8', .075); // tanduk lebar kiri
-  Q(c, .44, -.7, .62, -.95, .78, -.8, '#f4ecd6', .075); // tanduk lebar kanan
+  Q(c, .3, -.68, .06, -.92, -.08, -.78, '#e9dfc8', .075); // tanduk
+  Q(c, .44, -.7, .62, -.95, .78, -.8, '#f4ecd6', .075);
   E(c, .2, -.62, .09, .05, '#5d4d40', -.5); E(c, .55, -.64, .08, .045, '#5d4d40', .5);
   N(c, .38, -.76, .13, .07, '#4e4238'); // jambul
   eye(c, .44, -.56, .032);
@@ -106,7 +105,7 @@ function irrigator(c, t) {
   eye(c, .07, -.83, .024);
   P(c, [[-.44, -.9], [.02, -1.14], [.48, -.9], [.3, -.84], [-.26, -.84]], '#e3c078'); // caping lebar
   Q(c, -.4, -.9, .02, -1.02, .44, -.9, '#b98f3e', .025);
-  const ky = -.56 + Math.sin(t * 2.4) * .015; // kunci pintu emas besar
+  const ky = -.56 + Math.sin(t * 2.4) * .015; // kunci emas
   c.beginPath(); c.arc(.36, ky, .075, 0, 6.2832);
   c.strokeStyle = '#f4b942'; c.lineWidth = .04; c.stroke();
   L(c, .36, ky + .07, .36, ky + .24, '#f4b942', .045);
@@ -154,6 +153,67 @@ function silat(c, t) {
   eye(c, .08, -.97, .024); Q(c, .04, -.9, .09, -.875, .13, -.9, '#7c2a3a', .02);
 }
 
+const SK='#b57a4e',GD='#f4b942',BN='#7a5230';
+function scarecrow(c,t){const s=Math.sin(t*2)*.03;
+L(c,0,-.8,0,0,BN,.06);L(c,-.5,-.7+s,.5,-.76-s,BN,.05);
+P(c,[[-.2,-.8],[.2,-.8],[.3,-.14],[-.3,-.14]],'#c53');
+P(c,[[-.15,-.62],[0,-.62],[-.02,-.46],[-.16,-.47]],GD);
+L(c,-.2,-.76,-.5,-.7+s,'#a43',.11);L(c,.2,-.76,.5,-.76-s,'#a43',.11);
+E(c,-.56,-.7+s,.1,.07,'#ec5');E(c,.56,-.76-s,.1,.07,'#ec5');
+E(c,0,-.92,.16,.17,'#ed9');eye(c,-.06,-.95,.03);eye(c,.07,-.95,.03);
+P(c,[[-.36,-1],[0,-1.24],[.36,-1],[.2,-.96],[-.2,-.96]],'#ec7');}
+function eelKeeper(c,t){const w=Math.sin(t*6)*.03;
+N(c,0,-.07,.46,.12,'#6cc');
+P(c,[[-.16,-.54],[.16,-.54],[.18,-.12],[-.14,-.12]],'#276');
+E(c,0,-.66,.17,.18,'#f72');
+L(c,.14,-.74,.34,-.84,'#a64',.06);
+Q(c,.3,-.86,.58,-1.02+w,.6,-.68,'#286',.11);
+Q(c,.6,-.68,.56,-.38,.3,-.44+w,'#3a7',.09);
+E(c,.61,-.66,.09,.07,'#286');eye(c,.64,-.7,.026);
+for(let i=0;i<3;i++)L(c,.45+i*.12,-.95+(i%2)*.3,.52+i*.12,-.82+(i%2)*.3,'#fd4',.035);
+E(c,.02,-.9,.14,.14,SK);eye(c,.07,-.9,.026);
+P(c,[[-.13,-.99],[.16,-.99],[.16,-.92],[-.13,-.92]],'#c33');}
+function kiteRunner(c,t){const r=Math.sin(t*8)*.06;
+L(c,-.02,-.34,-.36,-.12+r,'#a64',.065);L(c,.04,-.34,.26,-.16-r,'#a64',.065);
+P(c,[[-.13,-.48],[.13,-.48],[.11,-.3],[-.11,-.3]],'#c33');
+E(c,0,-.58,.15,.16,'#3a5');
+L(c,-.12,-.66,-.3,-.5+r,'#a64',.055);L(c,.12,-.66,.28,-.8,'#a64',.055);
+E(c,.02,-.82,.13,.14,SK);eye(c,.08,-.82,.026);
+P(c,[[-.12,-.93],[.15,-.93],[.15,-.86],[-.12,-.86]],GD);
+const x=.5+Math.sin(t*2.4)*.04,y=-.98+Math.cos(t*3)*.03;
+L(c,.28,-.8,x,y+.14,'#554',.014);Q(c,x,y+.18,x-.16,y+.34,x-.32,y+.3,'#554',.014);
+P(c,[[x,y-.2],[x+.17,y],[x,y+.18],[x-.17,y]],'#e33');
+L(c,x,y-.2,x,y+.18,BN,.018);}
+function frogPrince(c,t){const b=Math.sin(t*2.6)*.012;
+E(c,0,-.05,.52,.1,'#394');
+P(c,[[-.28,-.64],[-.6,-.24],[-.36,-.1],[-.18,-.4]],'#c33');
+E(c,.38,-.2,.17,.13,'#4a4',-.4);
+E(c,0,-.4+b,.42,.34,'#5b4');E(c,.04,-.32+b,.27,.23,'#efc');
+L(c,.2,-.36,.34,-.12,'#4a4',.07);
+E(c,-.15,-.76,.12,.12,'#fff');E(c,.19,-.78,.12,.12,'#fff');
+N(c,-.12,-.77,.05,.065,'#222');N(c,.22,-.79,.05,.065,'#222');
+Q(c,-.16,-.56,.04,-.46,.26,-.57,'#262',.03);
+for(let i=-1;i<2;i++)E(c,.02+i*.11,-.94-(i?0:.05),.055,.12,i?'#394':GD,i*.45);}
+function riceWitch(c,t){const s=Math.sin(t*2.2)*.02;
+P(c,[[-.17,-.74],[.15,-.74],[.3,-.04],[-.33,-.04]],'#639');
+L(c,-.2,-.56,.2,-.58,GD,.045);
+L(c,-.16,-.72,-.38,-.52+s,'#a64',.055);L(c,.16,-.72,.32,-.62,'#a64',.055);
+L(c,.38,-1.02,.34,-.08,BN,.045);
+for(let i=-1;i<2;i++)E(c,.38+i*.12,-1.06,.05,.13,'#fd5',i*.6);
+E(c,0,-.9,.13,.14,SK);E(c,-.13,-1.02,.065,.065,'#ddd');eye(c,.06,-.9,.025);
+P(c,[[.16,-.24],[.6,-.24],[.54,-.02],[.22,-.02]],'#743');
+E(c,.38,-.24,.22,.055,'#a74');N(c,.38,-.25,.16,.038,'#ffe');}
+function oxCart(c,t){
+P(c,[[-.6,-.64],[-.06,-.6],[-.08,-.4],[-.58,-.42]],'#a74');
+E(c,-.32,-.68,.26,.14,'#ed9');
+c.beginPath();c.arc(-.34,-.3,.29,0,6.2832);c.strokeStyle=BN;c.lineWidth=.075;c.stroke();
+L(c,-.61,-.3,-.07,-.3,'#a74',.04);L(c,-.34,-.57,-.34,-.03,'#a74',.04);
+E(c,-.34,-.3,.07,.07,'#532');
+leg(c,.16,-.3,'#976',.075);leg(c,.46,-.3,'#976',.075);
+E(c,.3,-.5,.31,.23,'#ba7');E(c,.44,-.68,.13,.1,'#a86');
+E(c,.58,-.52,.14,.15,'#a86');E(c,.68,-.44,.09,.09,'#ca8');
+Q(c,.52,-.64,.38,-.84,.26,-.78,'#fec',.055);Q(c,.62,-.65,.72,-.86,.84,-.8,'#fec',.055);
+eye(c,.6,-.56,.028);}
 function planthopper(c, t) {
   const hop = Math.abs(Math.sin(t * 4)) * .05;
   for (const [ox, oy, s] of [[-.32, -.18, .62], [.3, -.14, .58]]) { // pengikut kecil
@@ -212,7 +272,7 @@ function stinkbug(c, t) {
     Q(c, sx, -.28, sx - .2, -.16, sx - .24, -.02, '#4a3626', .04);
     Q(c, sx + .08, -.28, sx + .26, -.16, sx + .3, -.02, '#4a3626', .04);
   }
-  const puff = (t * .7) % 1; // semprotan bau hijau di belakang
+  const puff = (t * .7) % 1; // semprotan bau
   N(c, -.48 - puff * .18, -.52 + Math.sin(t * 3) * .03, .1 + puff * .12, .09 + puff * .1,
     `rgba(140,200,90,${.5 - puff * .35})`);
   P(c, [[-.42, -.34], [-.3, -.72], [.12, -.86], [.38, -.66], [.42, -.34], [.1, -.2], [-.24, -.2]], '#8a5f36');
@@ -244,7 +304,7 @@ function locust(c, t) {
 function monkey(c, t) {
   const curl = Math.sin(t * 2.6) * .04;
   c.beginPath(); c.arc(-.44, -.52 + curl, .17, Math.PI * .4, Math.PI * 2.15);
-  c.strokeStyle = '#7a5230'; c.lineWidth = .055; c.lineCap = 'round'; c.stroke(); // ekor melengkung
+  c.strokeStyle = '#7a5230'; c.lineWidth = .055; c.lineCap = 'round'; c.stroke();
   L(c, -.08, -.3, -.2, -.04, '#7a5230', .075); L(c, .12, -.3, .24, -.06, '#7a5230', .075);
   E(c, -.22, -.03, .08, .035, '#5d3f22'); E(c, .27, -.05, .08, .035, '#5d3f22');
   E(c, 0, -.52, .24, .28, '#8a5f36'); // badan
@@ -295,13 +355,13 @@ function boar(c, t) { boarBody(c, t, false); }
 function tusker(c, t) { boarBody(c, t, true); }
 function kitehawk(c, t) {
   const flap = Math.sin(t * 3.4) * .09;
-  for (const dir of [-1, 1]) { // sayap lebar berujung jari bulu
+  for (const dir of [-1, 1]) { // sayap lebar
     P(c, [[dir * .08, -.68], [dir * .62, -.92 - flap], [dir * .78, -.8 - flap],
       [dir * .6, -.66 - flap * .6], [dir * .72, -.56 - flap * .4], [dir * .46, -.52],
       [dir * .52, -.42], [dir * .14, -.46]], '#7a5a3a');
     P(c, [[dir * .1, -.66], [dir * .5, -.84 - flap], [dir * .44, -.6 - flap * .5], [dir * .16, -.52]], '#9c7a4e');
   }
-  P(c, [[-.12, -.34], [.12, -.34], [.2, -.12], [.06, -.18], [0, -.1], [-.06, -.18], [-.2, -.12]], '#6e4f30'); // ekor kipas
+  P(c, [[-.12, -.34], [.12, -.34], [.2, -.12], [.06, -.18], [0, -.1], [-.06, -.18], [-.2, -.12]], '#6e4f30');
   E(c, 0, -.56, .19, .27, '#8a6844');
   E(c, .02, -.5, .13, .2, '#f2e4c8'); // dada krem
   E(c, .06, -.86, .13, .12, '#f7f2e4'); // kepala putih
@@ -315,7 +375,7 @@ function kitehawk(c, t) {
 }
 function crab(c, t) {
   const snap = Math.sin(t * 5) * .04;
-  for (const dir of [-1, 1]) for (let i = 0; i < 3; i++) // kaki capit samping
+  for (const dir of [-1, 1]) for (let i = 0; i < 3; i++) // kaki
     Q(c, dir * .3, -.3 - i * .08, dir * .52, -.34 - i * .1, dir * .56, -.08 - i * .05, '#d95436', .045);
   E(c, 0, -.46, .4, .26, '#f06a48'); // cangkang koral lebar
   N(c, 0, -.36, .32, .16, '#f78a64');
@@ -373,9 +433,32 @@ function catfish(c, t) {
   Q(c, .36, -.24, .5, -.1, .62, -.12, '#d5ece8', .026);
 }
 
-const HEROES = { buffalo, heron, slinger, irrigator, ducks, silat };
+// GEN: bentuk+warna+aksen per foe generik.
+const GEN={armyworm:'w6b3372',sparrow:'ba74ec9',leech:'w736c7a',crab:'hf64c42',snake:'n4a5efc',boar:'t654432',monkey:'t853ec9',eel:'n287fd4',fungus:'pc53fe9',weed:'p5b4372',spider:'u435c36',wasp:'ffb4332',termite:'uec9b85',mosquito:'f89a567',beetle:'h358fb4',ant:'uc32821','brown-planthopper':'fa73642',lizard:'t7a3efc',civet:'t899334',catfish:'n367eff',dragonfly:'f2bc749',toad:'g894562',hyacinth:'p96cecf',blast:'pbba675'};
+function foeGen(c,t,g,boss){const sh=g[0],col='#'+g.slice(1,4),ac='#'+g.slice(4),w=Math.sin(t*5)*.03;
+if(boss)c.scale(1.15,1.15);
+const hd=(x,y,r)=>{E(c,x,y,r,r,col);eye(c,x+r*.3,y,r*.22);};
+const lg=n=>{for(let i=0;i<n;i++)L(c,-.2+i*.14,-.3,-.42+i*.22,0,ac,.04);};
+const SH={
+w(){for(let i=0;i<5;i++)E(c,-.36+i*.16,-.2-Math.sin(i*.8)*.16,.13,.15,i%2?ac:col);eye(c,.32,-.24,.035);},
+b(){E(c,-.02,-.56,.3,.19,col,-.2);E(c,-.08,-.58,.2,.11,ac,-.4);hd(.3,-.78,.14);P(c,[[.42,-.82],[.62,-.76],[.42,-.7]],'#e92');},
+n(){E(c,-.1,-.18,.38,.17,col);Q(c,.14,-.3,.34,-.6,.3,-.82,col,.13);hd(.34,-.85,.13);L(c,.46,-.83,.6,-.79,'#e33',.025);},
+f(){lg(3);E(c,-.24,-.52,.3,.15,col,.35);N(c,-.14,-.78+w,.28,.09,'#cfe',-.55);hd(.24,-.62,.15);},
+h(){lg(3);E(c,-.02,-.44,.4,.3,col);N(c,-.16,-.52,.08,.06,ac);hd(.4,-.42,.13);},
+u(){lg(4);E(c,-.32,-.5,.24,.2,col);hd(.28,-.56,.18);Q(c,.34,-.7,.44,-.9,.58,-.92,ac,.03);},
+t(){leg(c,-.24,-.3,ac,.08);leg(c,.24,-.3,ac,.08);Q(c,-.4,-.58,-.58,-.44,-.52,-.2+w,ac,.045);E(c,-.04,-.54,.42,.27,col);hd(.4,-.62,.17);},
+p(){Q(c,0,-.05,.04,-.4,0,-.62,ac,.07);E(c,-.24,-.34,.2,.09,'#394',-.6);E(c,0,-.8,.3,.19,col);eye(c,.07,-.72,.03);},
+g(){E(c,0,-.38,.42,.32,col);E(c,-.14,-.72,.1,.1,'#fff');E(c,.18,-.74,.1,.1,'#fff');eye(c,-.14,-.72,.045);eye(c,.18,-.74,.045);}
+};
+SH[sh]&&SH[sh]();
+if(boss)P(c,[[0,-.9],[.1,-1.1],[.2,-.9],[.3,-1.1],[.4,-.9]],GD);
+}
+const HEROES = { buffalo, heron, slinger, irrigator, ducks, silat, scarecrow,
+  'eel-keeper': eelKeeper, 'kite-runner': kiteRunner, 'frog-prince': frogPrince,
+  'rice-witch': riceWitch, 'ox-cart': oxCart };
 const FOES = { planthopper, rat, snail, stinkbug, locust, monkey, boar, kitehawk, tusker, crab, fireant, catfish };
-const FLYING = new Set(['kitehawk', 'locust']);
+const FLYING = new Set(['kitehawk', 'locust', 'sparrow', 'wasp', 'mosquito', 'dragonfly']);
+function pick(k,h,b){return (h?HEROES:FOES)[k]||(GEN[k]&&((c,t)=>foeGen(c,t,GEN[k],b)));}
 const BG = { buffalo:'#cdeac0', heron:'#c8ecf2', slinger:'#fdeec0', irrigator:'#d8e6f7', ducks:'#fff3c4',
   silat:'#fbd9e2', planthopper:'#dff2c8', rat:'#e4e7ea', snail:'#fdeec0', stinkbug:'#efe0c8',
   locust:'#e6f2c0', monkey:'#f2e2c8', boar:'#e8d8c8', kitehawk:'#d4ecfa', tusker:'#f2d4c0',
@@ -388,15 +471,15 @@ export function drawUnit(ctx, unit, view, t = 0, opts = {}) {
   const cx = ox + (unit.x + size / 2) * tile;
   const baseY = oy + (unit.y + size) * tile - tile * .1;
   const isHero = unit.kind in HEROES;
-  const draw = HEROES[unit.kind] || FOES[unit.kind] || buffalo;
+  const boss = unit.boss || unit.captain || unit.elite;
+  const draw = pick(unit.kind, isHero, boss && GEN[unit.kind] && !FOES[unit.kind]) || buffalo;
   const phase = ([...String(unit.id || unit.kind)].reduce((a, c) => a + c.charCodeAt(0), 0) * 1.37) % 6.2832;
   const flying = FLYING.has(unit.kind);
   const bob = Math.sin(t * (flying ? 3.4 : 2.2) + phase) * tile * (flying ? .045 : .018);
   const lift = flying ? tile * .3 : 0;
   ctx.save();
   if (opts.dim) ctx.globalAlpha = .5;
-  // Bayangan elips (mengecil saat terbang).
-  const shScale = flying ? .72 : 1;
+  const shScale = flying ? .72 : 1; // bayangan
   ctx.beginPath();
   ctx.ellipse(cx, baseY + tile * .04, tile * .42 * size * shScale, tile * .13 * size * shScale, 0, 0, 6.2832);
   ctx.fillStyle = 'rgba(20,55,30,.32)'; ctx.fill();
@@ -411,7 +494,7 @@ export function drawUnit(ctx, unit, view, t = 0, opts = {}) {
   ctx.scale(isHero ? u : -u, u);
   draw(ctx, t + phase);
   ctx.restore();
-  if (unit.statuses && unit.statuses.soaked) { // basah kuyup: tint + tetesan
+  if (unit.statuses && unit.statuses.soaked) { // basah
     ctx.save();
     if (opts.dim) ctx.globalAlpha = .5;
     ctx.beginPath();
@@ -430,7 +513,7 @@ export function drawUnit(ctx, unit, view, t = 0, opts = {}) {
 }
 
 function portrait(ctx, kind, cx, cy, r, hero) {
-  const draw = (hero ? HEROES : FOES)[kind] || (hero ? buffalo : boar);
+  const draw = pick(kind, hero, false) || (hero ? buffalo : boar);
   ctx.save();
   ctx.beginPath(); ctx.arc(cx, cy, r, 0, 6.2832);
   ctx.fillStyle = BG[kind] || '#e8f2d8'; ctx.fill();
